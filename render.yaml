@@ -1,0 +1,27 @@
+# Render blueprint for the API (https://render.com/docs/blueprint-spec).
+# The database is MongoDB Atlas; paste its connection string as MONGODB_URI in the Render dashboard.
+# Secrets marked `sync: false` are entered in the dashboard and never committed.
+services:
+  - type: web
+    name: eventflow-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: CLIENT_URL
+        sync: false # e.g. https://eventflow.vercel.app
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false

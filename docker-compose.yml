@@ -1,0 +1,31 @@
+# OPTIONAL local MongoDB. MongoDB Atlas is the primary database for this project.
+#
+# Runs MongoDB 7 as a single-node REPLICA SET (rs0), which transactions require.
+# The healthcheck initiates the replica set on first start.
+#
+#   docker compose up -d
+#   MONGODB_URI=mongodb://localhost:27017/incubyte_booking?replicaSet=rs0
+#   TEST_MONGODB_URI=mongodb://localhost:27017/incubyte_booking_test?replicaSet=rs0   (optional, for tests)
+#
+# No authentication: for local development only. Never expose this port publicly.
+services:
+  mongo:
+    image: mongo:7
+    container_name: eventflow-mongo
+    restart: unless-stopped
+    command: ['--replSet', 'rs0', '--bind_ip_all', '--port', '27017']
+    ports:
+      - '27017:27017'
+    volumes:
+      - eventflow-mongo-data:/data/db
+    healthcheck:
+      test: >
+        mongosh --port 27017 --quiet --eval
+        "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'localhost:27017' }] }).ok }"
+      interval: 5s
+      timeout: 10s
+      start_period: 10s
+      retries: 20
+
+volumes:
+  eventflow-mongo-data:
