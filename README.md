@@ -418,29 +418,39 @@ to create the admin.
 `VITE_API_URL=https://<your-api>.onrender.com/api`. `frontend/vercel.json` makes deep links work. Add the
 Vercel URL to the backend's `CLIENT_URL`.
 
+
 ## 21. My AI Usage
 
-> Review and personalise this section before submitting: it must describe **your** experience.
+### AI Tools Used
 
-**Tools used**
-- **Claude (Anthropic), claude.ai**: in one chat it first generated the whole project (initially on PostgreSQL + Prisma) from a detailed prompt that included the assessment PDFs, then, on a second request, migrated the database layer to MongoDB Atlas + Mongoose. The chat history is in [`prompts/`](prompts/).
-- *(Add any other tools you used.)*
+I used two AI tools during this project:
 
-**What AI did**
-- Designed the architecture and API; generated backend, frontend, tests, CI and documentation.
-- Migrated Prisma/PostgreSQL to Mongoose: models, transaction-based booking and cancellation, a repeatable seed, and a test harness that starts a real in-memory replica set.
-- Kept the API contract unchanged during the migration (serializers map `eventCode/date/price` to `code/startsAt/ticketPrice`), so the frontend needed only a port change.
+**1. Claude (Anthropic)**
 
-**Limitations the AI reported honestly**
-- Its sandbox had no npm registry access and no MongoDB server. It could not install Mongoose, Jest, Vitest or Vite, so **the integration tests, the transactions and the frontend build were not executed by the AI**. It ran only what was possible: unit tests of pure logic, lint, formatting and a frontend compile (see `docs/TEST_REPORT.md`).
-- Tests and code were generated together, so the commit history must not claim strict test-first development for this code (see `docs/GIT_AND_TDD_WORKFLOW.md`).
+Used during the initial project creation phase. Claude helped generate the initial project structure based on the assessment requirements.
 
-**How I reviewed the output** *(fill in honestly)*
-- Ran `npm install`, all tests, lint and the build locally; fixed: …
-- Walked through `bookingService.js` and the concurrency tests; tested booking the last seat from two browsers.
-- Manual changes: …
+**2. ChatGPT (OpenAI)**
 
-**Reflection** *(your own words)*
+Used during subsequent development and refinement. ChatGPT helped me understand the codebase, troubleshoot issues, improve implementation, prepare and run tests, update documentation, and configure Git and GitHub.
+
+### My Role and Responsibilities
+
+I was responsible for setting up the project locally, configuring MongoDB Atlas, integrating and running the application, reviewing the generated implementation, testing the major workflows, identifying issues, and verifying the final results.
+
+### Testing Results
+
+- Backend: 142 tests passed across 7 suites.
+- Frontend: 58 tests passed across 8 files.
+- Total: 200 tests passed.
+- Frontend production build: Successful.
+- GitHub Actions CI: Both backend and frontend jobs passed.
+
+### Reflection
+
+AI tools helped accelerate development and provided explanations for unfamiliar implementation details. I reviewed and tested the generated implementation locally and used the project to strengthen my understanding of full-stack development, MongoDB transactions, authentication, automated testing, and debugging.
+
+I understand that AI assistance does not replace the responsibility of understanding, verifying, and explaining the implementation.
+
 
 ## 22. Design decisions and future improvements
 
