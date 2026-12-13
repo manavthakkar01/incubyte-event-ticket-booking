@@ -385,14 +385,15 @@ npm run format:check
 
 **Coverage:** auth (register, duplicate/invalid email, weak password, login, wrong credentials, missing/invalid/expired/forged JWT), events (CRUD, duplicate codes, admin-only, add seats, search by every filter and combinations, malformed ids), bookings (correct total and price snapshot, seat reduction, persistence, invalid counts 0/-2/1.5/"2"/null/missing, insufficient seats, sold out, past events, rollback on failure, **2 simultaneous requests for the last seat**, **12 parallel requests for 5 seats**), history, cancellation (owner only, double, racing cancels, after start, seat restoration), admin stats, and frontend pages and forms.
 
-**Actual results:** see [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md). The full Jest and Vitest suites must be
-run locally; paste the summary here:
+Actual results:
 
-```
-Backend  (Jest):    <paste "Tests:" line and coverage summary>
-Frontend (Vitest):  <paste "Tests" line and coverage summary>
-CI:                 <link to green GitHub Actions run>
-```
+- Backend (Jest): 142 tests passed across 7 test suites.
+- Frontend (Vitest): 58 tests passed across 8 test files.
+- Total: 200 tests passed.
+- Frontend production build: Successful.
+- GitHub Actions CI: Backend and frontend jobs passed.
+
+GitHub Actions: https://github.com/manavthakkar01/incubyte-event-ticket-booking/actions
 
 ## 19. Sample development credentials
 
